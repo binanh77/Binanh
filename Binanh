@@ -1,0 +1,350 @@
+-- Tạo GUI chính
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local ToggleButton = Instance.new("TextButton")
+
+-- Các tab
+local Tab1 = Instance.new("TextButton") -- Banana
+local Tab2 = Instance.new("TextButton") -- PVP
+local Tab3 = Instance.new("TextButton") -- Kaitun
+local Tab4 = Instance.new("TextButton") -- Nhặt Trái
+local Tab5 = Instance.new("TextButton") -- Nhặt Trứng
+
+-- Container chính có thanh cuộn
+local ScrollContainer = Instance.new("ScrollingFrame")
+local ButtonContainer = Instance.new("Frame") -- Banana
+local PvPContainer = Instance.new("Frame") -- PVP
+local KaitunContainer = Instance.new("Frame") -- Kaitun
+local FruitContainer = Instance.new("Frame") -- Nhặt Trái
+local EggContainer = Instance.new("Frame") -- Nhặt Trứng
+
+-- Thiết lập GUI
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "ScriptHub"
+
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -300, 0.5, -250)
+MainFrame.Size = UDim2.new(0, 600, 0, 500)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.ClipsDescendants = true
+
+-- Tiêu đề
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+Title.BorderSizePixel = 0
+Title.Size = UDim2.new(1, -40, 0, 40)
+Title.Position = UDim2.new(0, 0, 0, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "🔥 SCRIPT HUB TỔNG HỢP 🔥"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+
+-- Nút đóng/mở menu
+ToggleButton.Parent = MainFrame
+ToggleButton.BackgroundColor3 = Color3.fromRGB(80, 60, 60)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Position = UDim2.new(1, -35, 0, 5)
+ToggleButton.Size = UDim2.new(0, 30, 0, 30)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.Text = "−"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 20
+ToggleButton.BackgroundTransparency = 0.5
+
+-- Tạo các tab
+local tabs = {Tab1, Tab2, Tab3, Tab4, Tab5}
+local tabNames = {"🍌 BANANA", "⚔️ PVP", "🐉 KAITUN", "🍎 NHẶT TRÁI", "🥚 NHẶT TRỨNG"}
+local tabContainers = {ButtonContainer, PvPContainer, KaitunContainer, FruitContainer, EggContainer}
+
+for i = 1, 5 do
+    local tab = tabs[i]
+    tab.Parent = MainFrame
+    tab.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+    tab.BorderSizePixel = 0
+    tab.Position = UDim2.new(0, 10 + (i-1) * 115, 0, 50)
+    tab.Size = UDim2.new(0, 105, 0, 35)
+    tab.Font = Enum.Font.GothamBold
+    tab.Text = tabNames[i]
+    tab.TextColor3 = Color3.fromRGB(255, 255, 255)
+    tab.TextSize = 12
+end
+
+-- Scrolling Frame
+ScrollContainer.Parent = MainFrame
+ScrollContainer.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+ScrollContainer.BorderSizePixel = 0
+ScrollContainer.Position = UDim2.new(0, 10, 0, 95)
+ScrollContainer.Size = UDim2.new(1, -20, 1, -105)
+ScrollContainer.ScrollBarThickness = 8
+ScrollContainer.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 120)
+ScrollContainer.BackgroundTransparency = 0
+
+-- Tạo các container cho từng tab
+for i, container in ipairs(tabContainers) do
+    container.Parent = ScrollContainer
+    container.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+    container.BorderSizePixel = 0
+    container.Size = UDim2.new(1, -15, 0, 0)
+    container.AutomaticSize = Enum.AutomaticSize.Y
+    container.Visible = (i == 1)
+end
+
+-- Hàm tạo nút
+local function createButton(parent, text, callback, color)
+    local btn = Instance.new("TextButton")
+    btn.Parent = parent
+    btn.BackgroundColor3 = color or Color3.fromRGB(60, 60, 80)
+    btn.BorderSizePixel = 0
+    btn.Size = UDim2.new(1, 0, 0, 45)
+    btn.Font = Enum.Font.Gotham
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextSize = 15
+    btn.BackgroundTransparency = 0
+    btn.TextWrapped = true
+    
+    btn.MouseButton1Click:Connect(callback)
+    
+    btn.MouseEnter:Connect(function()
+        btn.BackgroundColor3 = Color3.fromRGB(80, 80, 100)
+        btn.TextSize = 16
+    end)
+    btn.MouseLeave:Connect(function()
+        btn.BackgroundColor3 = color or Color3.fromRGB(60, 60, 80)
+        btn.TextSize = 15
+    end)
+    
+    return btn
+end
+
+-- Tạo layout cho các container
+for _, container in ipairs(tabContainers) do
+    local layout = Instance.new("UIListLayout")
+    layout.Parent = container
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Padding = UDim.new(0, 8)
+end
+
+-- ==================== TAB BANANA ====================
+createButton(ButtonContainer, "🍌 Banana Hub", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhTuanDzai-Hub/Banana-Hub/refs/heads/main/Banana-Free.lua"))()
+end)
+
+createButton(ButtonContainer, "🔴 Redz Hub", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/huy384/redzHub/refs/heads/main/redzHub.lua"))()
+end)
+
+createButton(ButtonContainer, "🐉 LongHiHi V2", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/longhihilonghihi-hub/Devs-LongHiHiV2/refs/heads/main/MainV2.txt"))()
+end)
+
+createButton(ButtonContainer, "✨ Andepzai V2", function()
+    loadstring(game:HttpGet("https://paste.gg/p/anonymous/df420863c4314e888875e155c7c5833a/files/d39e859a821041e38525f8f53eb68a88/raw"))()
+end)
+
+createButton(ButtonContainer, "🌊 Maru Hub", function()
+    loadstring(game.httpGet('https://raw.githubusercontent.com/BloxFruit222/MaruHubFree/refs/head/main/maru',true))()
+end)
+
+createButton(ButtonContainer, "🌌 Gravity Hub", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))()
+end)
+
+-- ==================== TAB PVP ====================
+createButton(PvPContainer, "💀 CentuDox Hub", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/ParadozCode/CentuDox-Hub-Paradoz-Hub/refs/heads/main/CentuDox.lua", true))()
+end)
+
+createButton(PvPContainer, "👥 Hermanos Hub (PVP Mode)", function()
+    local script_mode = "PVP"
+    local url = "https://raw.githubusercontent.com/hermanos-dev/hermanos-hub/refs/heads/main/Loader.lua"
+    local response = game:HttpGet(url)
+    loadstring(response)()
+end)
+
+-- ==================== TAB KAITUN ====================
+createButton(KaitunContainer, "🐉 Kaitun Hub - Marines (Nút 1)", function()
+    repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+    getgenv().team = "Marines"
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/vn129150/hack/refs/heads/main/Bloxfruits.lua"))()
+end)
+
+createButton(KaitunContainer, "🐉 Kaitun Hub - Setting Farm (Nút 2)", function()
+    getgenv().SettingFarm = {
+        ["Farm"] = {
+            ["Team"] = "Pirates",
+            ["FPS"] = false,
+            ["White Screen"] = false,
+        },
+        ["Race"] = {
+            ["Evo Race V1"] = true,
+            ["Evo Race V2"] = true,
+            ["RGB Haki"] = true,
+            ["Pull Lerver"] = true,
+        },
+        ["Sword"] = {
+            ["Dual-Headed Blade"] = true,
+            ["Smoke Admiral"] = true,
+            ["Wardens Sword"] = true,
+            ["Cutlass"] = true,
+            ["Katana"] = true,
+            ["Dual Katana"] = true,
+            ["Triple Katana"] = true,
+            ["Iron Mace"] = true,
+            ["Saber"] = true,
+            ["Pole (1st Form)"] = true,
+            ["Gravity Blade"] = true,
+            ["Longsword"] = true,
+            ["Rengoku"] = true,
+            ["Midnight Blade"] = true,
+            ["Soul Cane"] = true,
+            ["Bisento"] = true,
+            ["Yama"] = true,
+            ["Tushita"] = true,
+            ["Cursed Dual Katana"] = true,
+        },
+        ["Gun"] = {
+            ["Soul Guitar"] = true,
+            ["Kabucha"] = true,
+            ["Venom Bow"] = true,
+            ["Musket"] = true,
+            ["Flintlock"] = true,
+            ["Refined Slingshot"] = true,
+            ["Magma Blaster"] = true,
+            ["Dual Flintlock"] = true,
+            ["Cannon"] = true,
+            ["Bizarre Revolver"] = true,
+            ["Bazooka"] = true,
+        }
+    }
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh129150/hack/refs/heads/main/KaitunBF.lua"))()
+end)
+
+createButton(KaitunContainer, "🐉 Kaitun Hub - Dev Neji (Nút 3)", function()
+    repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-NejiDepzai/Bloxfruits/refs/heads/main/Kaitun.lua"))()
+end)
+
+-- ==================== TAB NHẶT TRÁI ====================
+createButton(FruitContainer, "🍎 Auto Collect Fruit - HNC (Nút 1)", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/hnc-roblox/HNC_Roblox/refs/heads/main/AutoCollectFruit.lua"))()
+end)
+
+createButton(FruitContainer, "🍎 Auto Collect Fruit - NightMystic (Nút 2)", function()
+    _G.MetodeTeleport = "Tween"
+    _G.Team = "Marine"
+    _G.WebhookURL = "SUA_WEBHOOK_AQUI"
+    loadstring(game:HttpGet("https://raw.githubuser NightMystic/Collect-fruits-/refs/heads/main/Hop%20fruit"))()
+end)
+
+createButton(FruitContainer, "🍎 Auto Collect Fruit - Settings (Nút 3)", function()
+    repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+    getgenv().Settings = {
+        JoinTeam = true,
+        Team = "Marines"
+    }
+    -- Script nhặt trái
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/PlsHubPro/Script-HuntEgg/refs/heads/main/txt"))()
+end)
+
+-- ==================== TAB NHẶT TRỨNG ====================
+createButton(EggContainer, "🥚 Auto Hunt Egg - PlsHub (Nút 1)", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/PlsHubPro/Script-HuntEgg/refs/heads/main/txt"))()
+end)
+
+createButton(EggContainer, "🥚 Auto Hunt Egg - BlueX Hub (Nút 2)", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/QuantumOnix.lua"))()
+end)
+
+-- Thêm nút cảnh báo an toàn cho Egg
+createButton(EggContainer, "🥚⚠️ Lưu ý: Nhặt trứng cẩn thận kẻo ban", function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "⚠️ Cảnh báo",
+        Text = "Sử dụng script nhặt trứng có thể bị phát hiện! Hãy cẩn thận.",
+        Duration = 4
+    })
+end, Color3.fromRGB(80, 50, 50))
+
+-- ==================== HÀM CHUYỂN TAB ====================
+local function switchTab(activeIndex)
+    for i, container in ipairs(tabContainers) do
+        container.Visible = (i == activeIndex)
+    end
+    for i, tab in ipairs(tabs) do
+        if i == activeIndex then
+            tab.BackgroundColor3 = Color3.fromRGB(80, 80, 100)
+        else
+            tab.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+        end
+    end
+    -- Cập nhật canvas
+    wait(0.1)
+    local container = tabContainers[activeIndex]
+    local height = math.max(container.AbsoluteSize.Y + 20, 400)
+    ScrollContainer.CanvasSize = UDim2.new(0, 0, 0, height)
+end
+
+-- Gán sự kiện cho các tab
+for i, tab in ipairs(tabs) do
+    tab.MouseButton1Click:Connect(function()
+        if not isCollapsed then
+            switchTab(i)
+        end
+    end)
+end
+
+-- Cập nhật canvas khi container thay đổi
+for _, container in ipairs(tabContainers) do
+    container:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+        if container.Visible then
+            local height = math.max(container.AbsoluteSize.Y + 20, 400)
+            ScrollContainer.CanvasSize = UDim2.new(0, 0, 0, height)
+        end
+    end)
+end
+
+-- ==================== THU GỌN MENU ====================
+local isCollapsed = false
+
+ToggleButton.MouseButton1Click:Connect(function()
+    isCollapsed = not isCollapsed
+    
+    if isCollapsed then
+        MainFrame.Size = UDim2.new(0, 600, 0, 50)
+        Title.Text = "📁 MENU ĐÃ THU GỌN"
+        ToggleButton.Text = "+"
+        for _, tab in ipairs(tabs) do
+            tab.Visible = false
+        end
+        ScrollContainer.Visible = false
+    else
+        MainFrame.Size = UDim2.new(0, 600, 0, 500)
+        Title.Text = "🔥 SCRIPT HUB TỔNG HỢP 🔥"
+        ToggleButton.Text = "−"
+        for _, tab in ipairs(tabs) do
+            tab.Visible = true
+        end
+        ScrollContainer.Visible = true
+        -- Tìm tab đang active
+        for i, container in ipairs(tabContainers) do
+            if container.Visible then
+                switchTab(i)
+                break
+            end
+        end
+    end
+end)
+
+-- ==================== KHỞI TẠO ====================
+switchTab(1)
+
+-- Thông báo
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Script Hub",
+    Text = "✅ Đã tải thành công! Gồm 5 tab: Banana, PVP, Kaitun, Nhặt Trái, Nhặt Trứng",
+    Duration = 4
+})
